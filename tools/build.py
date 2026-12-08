@@ -1,6 +1,6 @@
 """Furog Games sitesini üretir (statik HTML). Çalıştır: python3 tools/build.py
 Sayfalar: / (+/tr/) ve her oyun için /<oyun>/ (+tr) · /<oyun>/privacy/ (+tr) · /<oyun>/support/ (+tr)
-Oyunlar GAMES listesinde; iletişim e-postası ve App Store bağlantıları aşağıdaki sabitlerde.
+Oyunlar GAMES listesinde; iletişim e-postası, App Store ve Google Play bağlantıları aşağıdaki sabitlerde.
 """
 from pathlib import Path
 
@@ -12,6 +12,7 @@ T = {
     "en": {
         "lang": "en", "other": "tr", "other_name": "Türkçe",
         "store": "Download on the App Store", "soon": "Coming soon to the App Store",
+        "play": "Get it on Google Play", "play_soon": "Coming soon to Google Play",
         "features_title": "What you do",
         "privacy": "Privacy Policy", "support": "Support",
         "home_desc": "We make small, cozy games.",
@@ -20,6 +21,7 @@ T = {
     "tr": {
         "lang": "tr", "other": "en", "other_name": "English",
         "store": "App Store'dan indir", "soon": "Yakında App Store'da",
+        "play": "Google Play'den indir", "play_soon": "Yakında Google Play'de",
         "features_title": "Oyunda neler var",
         "privacy": "Gizlilik Politikası", "support": "Destek",
         "home_desc": "Küçük, sıcak oyunlar yapıyoruz.",
@@ -383,7 +385,218 @@ iki yer ekler. Altının yetmezse isteğe bağlı bir reklam izleyerek de alabil
     },
 }
 
-GAMES = [TINY_COURIERS, MARBLE_MOSAIC]
+# ---------------------------------------------------------------- Market Simulator
+
+MS_EFFECTIVE = {"en": "December 8, 2026", "tr": "8 Aralık 2026"}
+
+MARKET_SIMULATOR = {
+    "slug": "market-simulator",
+    "name": "Market Simulator",
+    "app_store_url": None,                # App Store bağlantısı eklenince: https://apps.apple.com/app/idXXXXXXXXX
+    "play_url": "",                       # yayına çıkınca: https://play.google.com/store/apps/details?id=com.oguzduran.marketsimulator
+    "icon": "market-simulator-icon.png",
+    "landscape": True,
+    "shots": ["ms-shot-register-{lang}.jpg", "ms-shot-change-{lang}.jpg", "ms-shot-stock-{lang}.jpg", "ms-shot-summary-{lang}.jpg"],
+    "text": {
+        "en": {
+            "tagline": "Run your own corner shop and grow it into a supermarket.",
+            "lead": "Scan the groceries, count out the right change, set your prices and restock the shelves, "
+                    "then unlock new fridges and aisles day by day.",
+            "features": [
+                ("Work the register", "Scan and bag the groceries, take the cash and give the right change in bills and coins."),
+                ("Run your shop", "Set your own prices, order stock before you run out and keep an eye on rent and electricity."),
+                ("Grow to a supermarket", "Unlock a bread cabinet, fridges and a fruit stand, and level up from Corner Shop to Market to Supermarket."),
+                ("Online orders and daily tasks", "Prepare online orders in the Supermarket and complete daily tasks for rewards."),
+            ],
+        },
+        "tr": {
+            "tagline": "Kendi mahalle bakkalını aç, süpermarkete büyüt.",
+            "lead": "Ürünleri okut, para üstünü doğru ver, fiyatları belirle, rafları doldur; "
+                    "gün gün yeni dolaplar ve reyonlar aç.",
+            "features": [
+                ("Kasaya geç", "Ürünleri okut ve poşetle, parayı al, para üstünü banknot ve bozuk parayla doğru ver."),
+                ("Marketini yönet", "Fiyatları sen belirle, stok bitmeden sipariş ver, kirayı ve elektriği takip et."),
+                ("Süpermarkete büyü", "Ekmek dolabı, buzdolapları ve meyve standı aç; Bakkal'dan Market'e, Süpermarket'e yüksel."),
+                ("Online sipariş ve günlük görevler", "Süpermarkette online siparişleri hazırla, günlük görevleri tamamlayıp ödül topla."),
+            ],
+        },
+    },
+    "privacy": {
+        "en": f"""
+<h1>Privacy Policy — Market Simulator</h1>
+<p class="meta">Effective date: {MS_EFFECTIVE['en']} · Developer: Furog Games · iOS and Android</p>
+<p>This policy explains what information the game <b>Market Simulator</b> (formerly <i>Mahalle Marketim</i> and
+<i>Mahalle: Market Simulator</i>, "the app") handles on iPhone and Android. In short: the game itself does not
+collect personal data and has no accounts. It shows ads through Google AdMob, and Google may collect some device
+data to serve those ads.</p>
+
+<h2>1. Data the game stores</h2>
+<p>Your progress (money, day, stock, prices, upgrades, your shop's name) and settings (sound, vibration, language and,
+on Android, graphics quality) are saved <b>only on your device</b>. We do not run servers, we do not have user
+accounts, and this data is never sent to us. Deleting the app deletes this data. If device backups are turned on
+(iCloud on iPhone, Google backup on Android), this data may be included in your own backup; those backups are
+handled by Apple or Google and are not accessible to us.</p>
+
+<h2>2. Advertising (Google AdMob)</h2>
+<p>The app shows two kinds of ads, provided by Google AdMob:</p>
+<ul>
+  <li><b>optional rewarded video ads</b>, only when you choose to watch one (for an end-of-day bonus, a fast delivery
+      or to postpone the rent);</li>
+  <li><b>short full-screen ads at the end of a day</b>, at most every other day, starting from day 3, and never on a
+      day you already watched a rewarded ad.</li>
+</ul>
+<p>To show and measure ads and to prevent fraud, Google's Mobile Ads SDK may collect and share with Google:</p>
+<ul>
+  <li>device identifiers: on <b>Android</b>, the Android advertising ID and app set ID; on <b>iPhone</b>, the
+      Identifier for Advertisers (IDFA) <b>only if you allow tracking</b> in the iOS "Allow app to track" prompt;</li>
+  <li>approximate location derived from your IP address;</li>
+  <li>interactions with the app and with ads (for example app launches, taps and video views);</li>
+  <li>diagnostic data such as crash logs and performance.</li>
+</ul>
+<p>This data is encrypted in transit. If you are in the European Economic Area, the United Kingdom or Switzerland,
+the app asks for your consent through Google's consent form before ads are personalized. To change your choice
+later, reinstall the app (on Android you can also clear its data in Settings → Apps) and the form is shown again.</p>
+<p>You can limit ad tracking at any time:</p>
+<ul>
+  <li><b>Android:</b> Settings → Google → All services → Ads (on some phones Settings → Privacy → Ads), where you can
+      reset or delete your advertising ID;</li>
+  <li><b>iPhone:</b> Settings → Privacy &amp; Security → Tracking.</li>
+</ul>
+<p>Ads are still shown if you limit tracking, but they are less personalized. Google's use of this data is described
+in <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> and
+<a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>.</p>
+
+<h2>3. Children</h2>
+<p>The app is not directed at children under 13, and we do not knowingly collect personal information from
+children. Ads are limited to content suitable for general audiences.</p>
+
+<h2>4. Your rights</h2>
+<p>Because we do not hold any of your personal data, there is nothing for us to access, correct or delete on our
+side. For data processed by Google for advertising, use the controls described in Google's policies, or reset or
+delete your advertising identifier as described above. You can also contact us at the address below.</p>
+
+<h2>5. Changes</h2>
+<p>If this policy changes, we will update this page and the effective date above.</p>
+
+<h2>6. Contact</h2>
+<p>Questions about privacy: <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></p>
+""",
+        "tr": f"""
+<h1>Gizlilik Politikası — Market Simulator</h1>
+<p class="meta">Yürürlük tarihi: {MS_EFFECTIVE['tr']} · Geliştirici: Furog Games · iOS ve Android</p>
+<p>Bu politika, <b>Market Simulator</b> oyununun (eski adıyla <i>Mahalle Marketim</i> ve
+<i>Mahalle: Market Simulator</i>, "uygulama") iPhone ve Android'de hangi bilgileri işlediğini açıklar. Kısaca:
+oyunun kendisi kişisel veri toplamaz ve hesap sistemi yoktur. Reklamlar Google AdMob üzerinden gösterilir; Google bu
+reklamları sunmak için bazı cihaz verilerini toplayabilir.</p>
+
+<h2>1. Oyunun sakladığı veriler</h2>
+<p>İlerlemen (para, gün, stok, fiyatlar, geliştirmeler, marketinin adı) ve ayarların (ses, titreşim, dil ve
+Android'de grafik kalitesi) <b>sadece cihazında</b> saklanır. Sunucumuz ve kullanıcı hesabı yoktur; bu veriler bize
+hiçbir zaman gönderilmez. Uygulamayı silmek bu verileri de siler. Cihaz yedeklemen açıksa (iPhone'da iCloud,
+Android'de Google yedekleme) bu veriler kendi yedeğine dahil olabilir; bu yedekleri Apple ya da Google yönetir,
+bizim erişimimiz yoktur.</p>
+
+<h2>2. Reklamlar (Google AdMob)</h2>
+<p>Uygulama Google AdMob tarafından sağlanan iki tür reklam gösterir:</p>
+<ul>
+  <li><b>isteğe bağlı ödüllü video reklamlar</b>, sadece sen izlemeyi seçtiğinde (gün sonu bonusu, hızlı teslimat
+      ya da kirayı ertelemek için);</li>
+  <li><b>gün sonunda kısa tam ekran reklamlar</b>, 3. günden itibaren en fazla iki günde bir; o gün ödüllü reklam
+      izlediysen hiç gösterilmez.</li>
+</ul>
+<p>Reklamları göstermek, ölçmek ve sahtekârlığı önlemek için Google'ın Mobile Ads SDK'sı şunları toplayıp Google ile
+paylaşabilir:</p>
+<ul>
+  <li>cihaz tanımlayıcıları: <b>Android</b>'de Android reklam kimliği ve uygulama grubu kimliği (app set ID);
+      <b>iPhone</b>'da Reklam Tanımlayıcısı (IDFA), <b>sadece iOS'un "Uygulamanın izlemesine izin ver" sorusuna
+      izin verirsen</b>;</li>
+  <li>IP adresinden çıkarılan yaklaşık konum;</li>
+  <li>uygulamayla ve reklamlarla etkileşimler (ör. uygulamanın açılması, dokunmalar, video izlemeleri);</li>
+  <li>çökme kayıtları ve performans gibi tanılama verileri.</li>
+</ul>
+<p>Bu veriler aktarım sırasında şifrelenir. Avrupa Ekonomik Alanı, Birleşik Krallık ya da İsviçre'deysen uygulama,
+reklamlar kişiselleştirilmeden önce Google'ın onay formuyla iznini ister. Seçimini sonradan değiştirmek için
+uygulamayı yeniden yükle (Android'de Ayarlar → Uygulamalar bölümünden verilerini de temizleyebilirsin); form yeniden
+gösterilir.</p>
+<p>Reklam takibini istediğin zaman sınırlayabilirsin:</p>
+<ul>
+  <li><b>Android:</b> Ayarlar → Google → Tüm hizmetler → Reklamlar (bazı telefonlarda Ayarlar → Gizlilik →
+      Reklamlar); buradan reklam kimliğini sıfırlayabilir ya da silebilirsin;</li>
+  <li><b>iPhone:</b> Ayarlar → Gizlilik ve Güvenlik → İzleme.</li>
+</ul>
+<p>Takibi sınırlasan da reklamlar gösterilir, ama daha az kişiselleştirilir. Google'ın bu verileri nasıl kullandığı
+<a href="https://policies.google.com/privacy?hl=tr">Google Gizlilik Politikası</a>'nda ve
+<a href="https://policies.google.com/technologies/partner-sites?hl=tr">Google'ın, hizmetlerini kullanan sitelerden ve uygulamalardan gelen bilgileri nasıl kullandığı</a> sayfasında açıklanır.</p>
+
+<h2>3. Çocuklar</h2>
+<p>Uygulama 13 yaş altındaki çocuklara yönelik değildir ve çocuklardan bilerek kişisel bilgi toplamayız. Reklamlar
+genel izleyiciye uygun içerikle sınırlıdır.</p>
+
+<h2>4. Hakların</h2>
+<p>Kişisel verilerinden hiçbirini tutmadığımız için bizim tarafımızda erişilecek, düzeltilecek ya da silinecek bir
+veri yoktur. Google'ın reklam için işlediği veriler için Google'ın politikalarındaki ayarları kullanabilir ya da
+reklam kimliğini yukarıda anlatıldığı gibi sıfırlayabilir veya silebilirsin. 6698 sayılı KVKK kapsamındaki
+başvuruların için aşağıdaki adresten bize ulaşabilirsin.</p>
+
+<h2>5. Değişiklikler</h2>
+<p>Bu politika değişirse bu sayfayı ve yukarıdaki yürürlük tarihini güncelleriz.</p>
+
+<h2>6. İletişim</h2>
+<p>Gizlilikle ilgili sorular: <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></p>
+""",
+    },
+    "support": {
+        "en": f"""
+<h1>Market Simulator — Support</h1>
+<p>Found a bug, have an idea, or need help? Write to us at
+<a href="mailto:{CONTACT_EMAIL}?subject=Market%20Simulator">{CONTACT_EMAIL}</a>. Please include your phone model,
+iOS or Android version and the day you are on, and a screenshot if you can. We usually reply within a few days.</p>
+<h2>Frequently asked</h2>
+<h3>How do I start?</h3>
+<p>Tap the computer on the counter to open the shop. Customers pick groceries from the shelves and bring them to
+the counter: scan each item, put it in the bag, take the payment and give the right change.</p>
+<h3>How do I get more stock or change prices?</h3>
+<p>Open the computer. In the Stock tab you can order products (the delivery truck brings them) and set each price.
+Prices that are too high make customers unhappy.</p>
+<h3>Where is my progress saved?</h3>
+<p>On your device. If you delete the app, your progress is deleted too.</p>
+<h3>How do I turn off sound or vibration, or change the language?</h3>
+<p>Tap the pause button at the top right. Sound, vibration and language are all there.</p>
+<h3>The game is slow on my Android phone.</h3>
+<p>Tap the pause button and set <b>Graphics: Low</b>, then close and reopen the game. On phones with a slower
+graphics chip the game picks Low automatically.</p>
+<h3>Do I have to watch ads?</h3>
+<p>Rewarded ads are always optional. From day 3, a short ad may appear at the end of a day, at most every other day
+and never on a day you watched a rewarded ad.</p>
+""",
+        "tr": f"""
+<h1>Market Simulator — Destek</h1>
+<p>Bir hata mı buldun, bir fikrin mi var ya da yardım mı lazım? Bize
+<a href="mailto:{CONTACT_EMAIL}?subject=Market%20Simulator">{CONTACT_EMAIL}</a> adresinden yaz. Lütfen telefon
+modelini, iOS ya da Android sürümünü ve kaçıncı günde olduğunu, mümkünse bir ekran görüntüsü ekle. Genelde birkaç
+gün içinde dönüyoruz.</p>
+<h2>Sık sorulanlar</h2>
+<h3>Nasıl başlarım?</h3>
+<p>Tezgâhtaki bilgisayara dokunup dükkânı aç. Müşteriler raflardan ürün alıp tezgâha getirir: her ürünü okut,
+poşete koy, parayı al ve para üstünü doğru ver.</p>
+<h3>Nasıl stok alırım, fiyatı nasıl değiştiririm?</h3>
+<p>Bilgisayarı aç. Stok sekmesinden ürün siparişi verebilir (teslimat kamyonu getirir) ve her ürünün fiyatını
+belirleyebilirsin. Fiyat çok yüksek olursa müşteriler mutsuz olur.</p>
+<h3>İlerlemem nerede saklanıyor?</h3>
+<p>Cihazında. Uygulamayı silersen ilerlemen de silinir.</p>
+<h3>Sesi ya da titreşimi nasıl kapatırım, dili nasıl değiştiririm?</h3>
+<p>Sağ üstteki duraklat butonuna dokun. Ses, titreşim ve dil orada.</p>
+<h3>Oyun Android telefonumda yavaş.</h3>
+<p>Duraklat butonuna dokunup <b>Grafik: Düşük</b>'ü seç, sonra oyunu kapatıp yeniden aç. Grafik işlemcisi daha
+yavaş olan telefonlarda oyun Düşük'ü kendiliğinden seçer.</p>
+<h3>Reklam izlemek zorunda mıyım?</h3>
+<p>Ödüllü reklamlar her zaman isteğe bağlıdır. 3. günden itibaren gün sonunda kısa bir reklam çıkabilir; en fazla
+iki günde bir, o gün ödüllü reklam izlediysen hiç çıkmaz.</p>
+""",
+    },
+}
+
+GAMES = [MARKET_SIMULATOR, TINY_COURIERS, MARBLE_MOSAIC]
 
 
 # ---------------------------------------------------------------- sayfa iskeleti
@@ -434,10 +647,19 @@ def game_body(game: dict, lang: str, depth: int) -> str:
     g = game["text"][lang]
     up = "../" * depth
     name = game["name"]
-    btn = (f'<a class="button" href="{game["app_store_url"]}">{t["store"]}</a>' if game["app_store_url"]
-           else f'<span class="button soon">{t["soon"]}</span>')
+    # Mağaza düğmeleri: app_store_url None → App Store düğmesi yok, "" → "yakında"; play_url yoksa Play düğmesi yok
+    btns = []
+    if game["app_store_url"] is not None:
+        btns.append(f'<a class="button" href="{game["app_store_url"]}">{t["store"]}</a>' if game["app_store_url"]
+                    else f'<span class="button soon">{t["soon"]}</span>')
+    if "play_url" in game:
+        btns.append(f'<a class="button" href="{game["play_url"]}">{t["play"]}</a>' if game["play_url"]
+                    else f'<span class="button soon">{t["play_soon"]}</span>')
+    btn = f'<div class="buttons">{"".join(btns)}</div>'
     feats = "\n".join(f"  <li><b>{a}</b>{b}</li>" for a, b in g["features"])
-    shots = "\n".join(f'  <img src="{up}assets/img/{f.format(lang=lang)}" alt="{name} screenshot" width="540" height="1170" loading="lazy">'
+    wide = game.get("landscape", False)  # yatay oyun: ekran görüntüleri 1170x539, iki sütun
+    w, h = (1170, 539) if wide else (540, 1170)
+    shots = "\n".join(f'  <img src="{up}assets/img/{f.format(lang=lang)}" alt="{name} screenshot" width="{w}" height="{h}" loading="lazy">'
                       for f in game["shots"])
     return f"""<section class="hero">
   <img class="icon" src="{up}assets/img/{game['icon']}" alt="{name} app icon" width="148" height="148">
@@ -447,7 +669,7 @@ def game_body(game: dict, lang: str, depth: int) -> str:
     {btn}
   </div>
 </section>
-<div class="shots">
+<div class="shots{' wide' if wide else ''}">
 {shots}
 </div>
 <h2>{t['features_title']}</h2>
